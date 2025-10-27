@@ -15,7 +15,8 @@ export const ProjectProvider = ({ children }) => {
 
         totalPlate: 1,
         totalFilament: 0,
-        totalPrintingTime: 0,
+        totalPrintingHour: 0,
+        totalPrintingMin: 0,
 
         suggestedPrice: 100,
         totalSpent: 0,

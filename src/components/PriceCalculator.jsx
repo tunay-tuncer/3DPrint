@@ -25,9 +25,11 @@ const PriceCalculator = () => {
 
         // Calculate printing time cost (assuming 1 hour = 30₺)
         let printingTimeCost = 0;
-        if (projectDetails.totalPrintingTime && projectDetails.totalPrintingTime !== '') {
-            printingTimeCost = (Number(projectDetails.totalPrintingTime) / 60) * 50;
-        }
+
+        const newPrintHour = projectDetails.totalPrintingHour == "" ? 0 : Number(projectDetails.totalPrintingHour) * 50
+        const newPrintMin = projectDetails.totalPrintingMin == "" ? 0 : Number(projectDetails.totalPrintingMin) / 60 * 50
+        printingTimeCost = newPrintHour + newPrintMin;
+
 
         // Calculate total cost
         totalCost += Math.ceil(filamentCost + printingTimeCost);
@@ -50,7 +52,8 @@ const PriceCalculator = () => {
         projectDetails.customFilamentPurchase,
         projectDetails.gluing,
         projectDetails.totalFilament,
-        projectDetails.totalPrintingTime,
+        projectDetails.totalPrintingHour,
+        projectDetails.totalPrintingMin,
         projectDetails.totalPlate,
         setProjectDetails
     ]);

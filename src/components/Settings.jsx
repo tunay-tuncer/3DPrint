@@ -54,7 +54,8 @@ const Settings = () => {
         setProjectDetails(prev => ({
             ...prev,
             totalFilament: filamentWeight,
-            totalPrintingTime: totalTime
+            totalPrintingHour: printingHour,
+            totalPrintingMin: printingMinute
         }));
     }, [filamentWeight, printingHour, printingMinute]);
 
@@ -68,7 +69,7 @@ const Settings = () => {
     }
 
     function increasePlateCount() {
-        if (plateCount < 6) {
+        if (plateCount < 10) {
             const newCount = plateCount + 1;
             setPlateCount(newCount);
             setProjectDetails(prev => ({ ...prev, totalPlate: newCount }));
@@ -84,7 +85,7 @@ const Settings = () => {
                     <li key={option.id}>
                         <p>{option.name}</p>
                         <button className='toggle-button' onClick={() => setProjectDetails(prev => ({ ...prev, [option.context]: !prev[option.context] }))} >
-                            <div className='thumb' style={{ left: projectDetails[option.context] ? 'calc(100% - 2rem)' : '-1px', background: projectDetails[option.context] ? "var(--accent1)" : "var(--bgDark)" }}></div>
+                            <div className='thumb' style={{ left: projectDetails[option.context] ? 'calc(100% - 2rem)' : '0.5rem', background: "var(--accent1)" }}></div>
                         </button>
                     </li>
 
